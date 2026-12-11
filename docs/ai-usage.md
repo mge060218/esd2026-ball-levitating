@@ -10,4 +10,4 @@
 
 | 날짜 | 도구 · 모델 | 한 일 | 학생이 검토한 범위 | 회의록 |
 |---|---|---|---|---|
-| YYYY-MM-DD | <예: Kiro · Auto> | <예: `tools/plot.py` 작성함> | <예: 출력 그림을 로그와 대조함> | `docs/meeting-notes/<파일>` |
+| 2026-12-11 | Codex · gpt-6.2-sol / 규칙 적재 확인용 Codex CLI · gpt-5.6-luna | 규칙 적재·Git 이력을 확인하고 합성 CSV 두 건의 로그 무결성을 검사함. 결과 보고 후 회의록과 인수인계를 작성함 | 정상·누락 CSV의 PASS/VOID 판정, 샘플 수, 최대 간격, tick 불연속이 담긴 결과 표를 보고받고 승인함 | [첫 세션 회의록](meeting-notes/2026-12-11-1212-first-session-log-check.md) |
