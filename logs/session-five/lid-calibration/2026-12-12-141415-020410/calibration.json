@@ -1,0 +1,67 @@
+{
+  "recorded_at_utc": "2026-12-12-141415-020410",
+  "zero": "top of the lower ball stop",
+  "sensor_face_mm": 229.0,
+  "upper_stop_mm": 201.0,
+  "target": "flat lid, horizontal, upper surface facing the sensor",
+  "lid_thickness_mm": 18.5,
+  "proposed_bottom_heights_mm": {
+    "low": 0,
+    "mid": 80,
+    "high": 160,
+    "check": 40
+  },
+  "fan_power": "off per operator protocol",
+  "sample_rate_hz": 10,
+  "samples_per_position": 100,
+  "minimum_valid_per_position": 95,
+  "holdout_max_error_mm": 10,
+  "model": "lid top height = median(calibration top heights + median sensor distance) - distance",
+  "measurements": [
+    {
+      "position": "low",
+      "bottom_mm": 0.0,
+      "top_mm": 18.5,
+      "csv": "low.csv",
+      "rows": 100,
+      "valid": 100,
+      "median_distance_mm": 517.0,
+      "pass_quality": true
+    },
+    {
+      "position": "mid",
+      "bottom_mm": 80.0,
+      "top_mm": 98.5,
+      "csv": "mid.csv",
+      "rows": 100,
+      "valid": 100,
+      "median_distance_mm": 425.4,
+      "pass_quality": true
+    },
+    {
+      "position": "high",
+      "bottom_mm": 160.0,
+      "top_mm": 178.5,
+      "csv": "high.csv",
+      "rows": 100,
+      "valid": 100,
+      "median_distance_mm": 352.5,
+      "pass_quality": true
+    },
+    {
+      "position": "check",
+      "bottom_mm": 40.0,
+      "top_mm": 58.5,
+      "csv": "check.csv",
+      "rows": 100,
+      "valid": 100,
+      "median_distance_mm": 468.9,
+      "pass_quality": true
+    }
+  ],
+  "offset_mm": 531.0,
+  "check_predicted_top_mm": 62.10000000000002,
+  "check_error_mm": 3.6000000000000227,
+  "monotonic_distance": true,
+  "passed": true
+}
