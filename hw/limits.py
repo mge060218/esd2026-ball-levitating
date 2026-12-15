@@ -29,3 +29,9 @@ def clamp(value, low, high, name="command"):
     if value > high:
         return high, True
     return value, False
+
+# Dedicated 44 mm DC-DC demonstration profile. Legacy trial limits stay unchanged.
+DEMO_LIFT_DUTY_PCT = 100.0
+DEMO_LIFT_SECONDS = 1.5
+DEMO_MAX_HOLD_PCT = 90.0
+DEMO_STOP_DISTANCE_MM = 180.0
