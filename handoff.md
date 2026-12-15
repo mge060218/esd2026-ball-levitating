@@ -1,20 +1,21 @@
-# Handoff · 7차 시험장 제어 조정
+# 프로젝트 마무리 · 탁구공의 실시간 부상 높이 제어
 
-**2026-12-15** · [회의록](docs/meeting-notes/2026-12-15-1354-seventh-session-venue-validation.md) · [시험 결과](logs/experiments/2026-12-15-session-seven-venue-validation.md) · [원본](logs/session-seven/README.md)
+**2026-12-15 · 시연 완료 · 최종 보고서 작성 완료**
 
-## 다음 작업 시퀀스
+## 최종 자료
 
-1. 100 mm 전용 Kp 적용 버전의 시험 조건을 사전에 기록함. 최초 탐색은 입력 간격 위반으로 무효였으며 확증은 미실시임.
-2. 현장에서 수직 상태와 공 이동 여유, 상단 제한 및 전원 차단 수단을 확인함. 팬 정지를 관찰한 뒤 10 → 20 → 30 → 15 cm를 21초 간격으로 입력함. 각 목표 12·15·18초에 자로 중심 높이를 확인하고 exit 후 실제 정지를 기록함.
-3. 로그 시간 검사와 정착·고정 10초 평가를 진행함. 탐색 통과 후 동일 조건에서 확증 3회를 수행함.
+- [한 페이지 보고서 PDF](docs/report/ball-height-final.pdf) · [편집용 Word](docs/report/ball-height-final.docx)
+- [8차 회의록](docs/meeting-notes/2026-12-15-1539-eighth-session-final-report.md) · [AI 사용 기록](docs/ai-usage.md)
+- [7차 회의록](docs/meeting-notes/2026-12-15-1354-seventh-session-venue-validation.md) · [시험장 실험 기록](logs/experiments/2026-12-15-session-seven-venue-validation.md) · [원본과 분석법](logs/session-seven/README.md)
 
-## 시연 후보
+## 최종 시연 구성
+
+개발·실험 기록은 7차에서 마무리함. 8차에서는 실제 시연을 바탕으로 공 교체, 중심 높이 보정, 진동 완화 과정을 보고서에 정리함.
 
 - 입력은 공 중심 높이(cm)임. 내부 아랫면 목표는 입력 × 10 − 22 mm임. 0 또는 2.2는 정지 후 대기, exit은 종료임.
 - Pi의 `sh ~/run-ball-demo.sh`와 `sh ~/run-ball-demo-kd120.sh`는 같은 `ball-demo-center-kp017.py`를 실행함. 전 높이 Kp 0.19 버전은 `sh ~/run-ball-demo-kp019.sh`로 실행함.
 - Kp는 이동 기준이 목표 100 mm에 도달했을 때 0.17, 이외 0.19임. Ki 0.07, 상승 Kd 0.098, 하강 Kd 0.120임.
-- 10 cm 단독 시험에서 진입 후 34.6초의 유지율은 85.0%, 입력 기준 고정 10초는 81%임. 후속 다중 입력에서 10 cm 진입 후 8.1초는 66.7%였음.
 
-## 미결
+## 기록 범위
 
-반복 재현성, 10초 연속 유지, 자 측정과의 차이를 확인해야 함. Pi 홈의 실행 파일과 저장소 모듈은 한계값을 읽는 방식이 다름. 저장소 코드는 모의 시험을 수행함.
+시연에서 확인한 움직임과 장치 간 비교는 현장 관찰에 근거함. 정량 결과와 검증 범위는 7차 실험 기록에 따름. 프로젝트를 종료하며 추가 예정 작업은 없음.

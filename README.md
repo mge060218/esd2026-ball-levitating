@@ -1,8 +1,12 @@
 # 44 mm 공의 실시간 높이 제어
 
-Raspberry Pi에서 상단 HY-SRF05로 거리를 읽고 하단 5 V 팬의 PWM 듀티를 조절해 공을 띄움. 사용자는 바닥에서 공 **중심**까지의 높이를 cm로 입력함. 시험장에서 100 mm 목표의 급락을 줄이기 위해 하강 응답과 비례 게인을 조정함.
+Raspberry Pi에서 상단 HY-SRF05로 거리를 읽고 하단 5 V 팬의 PWM 듀티를 조절해 공을 띄움. 사용자는 바닥에서 공 **중심**까지의 높이를 cm로 입력함. 40 mm 공이 바닥에서 회전만 하던 문제를 44 mm 공으로 교체해 해결함. 초음파 거리 보정과 PID 기반 제어를 적용해 시연 중 입력한 높이에 따라 공을 이동시키고 다음 입력까지 높이를 유지함.
 
-[7차 회의록](docs/meeting-notes/2026-12-15-1354-seventh-session-venue-validation.md) · [시험장 결과](logs/experiments/2026-12-15-session-seven-venue-validation.md) · [원본과 분석법](logs/session-seven/README.md) · [다음 작업](handoff.md)
+**[최종 보고서 PDF](docs/report/ball-height-final.pdf)** · [편집용 Word](docs/report/ball-height-final.docx) · [8차 회의록](docs/meeting-notes/2026-12-15-1539-eighth-session-final-report.md)
+
+개발과 실험은 7차까지 기록하고, 8차에서 최종 보고서 작성과 자료 정리를 마침.
+
+[7차 회의록](docs/meeting-notes/2026-12-15-1354-seventh-session-venue-validation.md) · [시험장 결과](logs/experiments/2026-12-15-session-seven-venue-validation.md) · [원본과 분석법](logs/session-seven/README.md) · [프로젝트 마무리](handoff.md)
 
 ## 시연
 
