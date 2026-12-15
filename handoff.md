@@ -4,7 +4,7 @@
 
 ## 최종 자료
 
-- [한 페이지 보고서 PDF](docs/report/ball-height-final.pdf) · [편집용 Word](docs/report/ball-height-final.docx)
+- [최종 보고서 Word](docs/report/ball-levitating_20252317%20문가은.docx)
 - [8차 회의록](docs/meeting-notes/2026-12-15-1539-eighth-session-final-report.md) · [AI 사용 기록](docs/ai-usage.md)
 - [7차 회의록](docs/meeting-notes/2026-12-15-1354-seventh-session-venue-validation.md) · [시험장 실험 기록](logs/experiments/2026-12-15-session-seven-venue-validation.md) · [원본과 분석법](logs/session-seven/README.md)
 

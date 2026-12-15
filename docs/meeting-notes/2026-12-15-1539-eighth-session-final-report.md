@@ -2,7 +2,7 @@
 
 **2026-12-15 · KST · 문가은 · 작성 Codex**
 
-[최종 보고서 PDF](../report/ball-height-final.pdf) · [편집용 Word](../report/ball-height-final.docx) · [7차 회의록](2026-12-15-1354-seventh-session-venue-validation.md)
+[최종 보고서 Word](../report/ball-levitating_20252317%20문가은.docx) · [7차 회의록](2026-12-15-1354-seventh-session-venue-validation.md)
 
 ## [15:39] 한 페이지로 제작 과정 정리
 
@@ -18,7 +18,7 @@
 
 ## [15:50] 최종 자료 정리
 
-개발과 실험 기록은 7차까지로 정리하고, 8차는 최종 보고서 작성과 프로젝트 마무리로 구성함. A4 한 페이지 분량을 확인하고 PDF와 편집용 Word를 함께 보관함. README와 인수인계 문서에서 보고서와 기존 실험 자료를 바로 찾을 수 있도록 연결함.
+개발과 실험 기록은 7차까지로 정리하고, 8차는 최종 보고서 작성과 프로젝트 마무리로 구성함. 문가은이 직접 검토해 저장한 Word 문서를 최종 보고서로 게시함. README와 인수인계 문서에서 보고서와 기존 실험 자료를 바로 찾을 수 있도록 연결함.
 
 ## 역할
 
