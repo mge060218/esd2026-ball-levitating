@@ -46,6 +46,16 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(commands[-1], 0)
         return result, rows, commands
 
+    def test_gain_selection(self):
+        for cm, gain in [(10, .17), (15, .19)]:
+            def distance(i):
+                return 499.2 if i < 33 else ctrl.convert_live(cm * 10 - 27)
+            _, rows, _ = self.simulate([str(cm)], {100: ["exit"]}, distance)
+            row = rows[95]
+            self.assertEqual(row["state"], "hold")
+            measured = 100 * float(row["fan_cmd"]) - float(row["bias_pct_points"])
+            self.assertAlmostEqual(measured, 77 + gain * float(row["error_mm"]), delta=.02)
+
     def test_idle(self):
         _, _, pwm = self.simulate(["nan", "-1", "1", "31", "2.2", "exit"], {}, lambda _: 499)
         self.assertFalse(any(pwm))

@@ -51,7 +51,7 @@ LOG_FIELDS = (
 def settings():
     return SimpleNamespace(supply="dc-dc-2s", rest_distance=499.2, stop_distance=DEMO_STOP_DISTANCE_MM,
                            lift_seconds=DEMO_LIFT_SECONDS, lift_duty=DEMO_LIFT_DUTY_PCT, hold_duty=77.0,
-                           max_duty=DEMO_MAX_HOLD_PCT, kp=.19, kd=.098)
+                           max_duty=DEMO_MAX_HOLD_PCT, kp=.19, kp_100mm=.17, kd=.098, kd_fall=.12)
 
 
 def sample_slots(sample_count=None):
@@ -272,8 +272,12 @@ def record_trial(gpio, chip, edges, args, writer):
                     correction = .07 * PERIOD_S * max(-30., min(30., error))
                     integral = max(-6., min(5., integral + correction))
                 bias = integral
-                damping = -args.kd * speed
-                desired = args.hold_duty + args.kp * error + damping + bias
+                kd = args.kd_fall if speed < 0 else args.kd
+                damping = -kd * speed
+                # Preserve the normal gain while the reference ramps between targets.
+                at_100mm = reference == requested and requested + RADIUS_MM == 100.0
+                kp = args.kp_100mm if at_100mm else args.kp
+                desired = args.hold_duty + kp * error + damping + bias
                 if error > 65 and speed < 30:
                     desired = max(desired, 87.0)
                 # Increase braking before reaching the physical upper limit.

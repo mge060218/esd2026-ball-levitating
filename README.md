@@ -1,8 +1,8 @@
 # 44 mm 공의 실시간 높이 제어
 
-Raspberry Pi에서 상단 HY-SRF05로 거리를 읽고 하단 5 V 팬의 PWM 듀티를 조절해 공을 띄움. 사용자는 바닥에서 공 **중심**까지의 높이를 cm로 입력함. 2026-12-15 기준으로 목표 이동을 확인했고 시험장 반복 검증을 앞두고 있음.
+Raspberry Pi에서 상단 HY-SRF05로 거리를 읽고 하단 5 V 팬의 PWM 듀티를 조절해 공을 띄움. 사용자는 바닥에서 공 **중심**까지의 높이를 cm로 입력함. 시험장에서 100 mm 목표의 급락을 줄이기 위해 하강 응답과 비례 게인을 조정함.
 
-[6차 회의록](docs/meeting-notes/2026-12-14-1153-sixth-session-height-tracking.md) · [실험 결과](logs/experiments/2026-12-15-height-tracking.md) · [원본과 분석법](logs/session-six/README.md) · [다음 작업](handoff.md)
+[7차 회의록](docs/meeting-notes/2026-12-15-1354-seventh-session-venue-validation.md) · [시험장 결과](logs/experiments/2026-12-15-session-seven-venue-validation.md) · [원본과 분석법](logs/session-seven/README.md) · [다음 작업](handoff.md)
 
 ## 시연
 
@@ -16,13 +16,15 @@ python3 -B -m tools.ball_height_control
 
 ## 검증 범위
 
-아랫면 기준 3차 시험에서 네 목표의 구간 평균 유지율은 82%였음. 공 중심으로 바꾼 뒤에는 별도로 7개 입력의 마지막 5초를 관찰함. 두 결과는 각각 탐색 1회이며 공 중심의 10초 연속 유지와 반복 재현성은 아직 판정하지 않음.
+10 cm 단독 시험에서 목표 ±10 mm 진입 후 첫 30.5초를 비교함. Kp 0.19에서 0.17로 바꿨을 때 유지율은 79.7%에서 84.3%로 높아지고 2초 이내 최대 하강 폭은 47.0 mm에서 23.6 mm로 줄어듦. 여러 높이를 연속 입력한 후속 시험의 10 cm 진입 후 유지율은 8.1초 동안 66.7%임. 최초 시험은 입력 간격을 지키지 못해 반복 검증을 보류함.
+
+[6차 결과](logs/experiments/2026-12-15-height-tracking.md) · [6차 원본](logs/session-six/README.md)
 
 Pi에서 사용한 시연 설정을 저장소의 `hw/limits.py`에 전용 상수로 분리함. 초기 개루프 실험의 공통 60% 상한은 그대로 둠. 저장소용으로 정리한 코드는 모의 시험만 수행함.
 
 ```bash
 python3 -B -m unittest discover -s tests
-python3 -B tools/analyze_height_control.py logs/session-six
+python3 -B tools/analyze_session_seven.py
 ```
 
 ---
