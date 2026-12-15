@@ -1,3 +1,32 @@
+# 44 mm 공의 실시간 높이 제어
+
+Raspberry Pi에서 상단 HY-SRF05로 거리를 읽고 하단 5 V 팬의 PWM 듀티를 조절해 공을 띄움. 사용자는 바닥에서 공 **중심**까지의 높이를 cm로 입력함. 2026-12-15 기준으로 목표 이동을 확인했고 시험장 반복 검증을 앞두고 있음.
+
+[6차 회의록](docs/meeting-notes/2026-12-14-1153-sixth-session-height-tracking.md) · [실험 결과](logs/experiments/2026-12-15-height-tracking.md) · [원본과 분석법](logs/session-six/README.md) · [다음 작업](handoff.md)
+
+## 시연
+
+기존 Pi 환경에서 Python 3과 lgpio를 사용함. 2셀 배터리와 5 V DC–DC 모듈, GPIO13 팬 제어, 44 mm 공 기준임. 학생이 현장에서 전원·원통·기계적 상단 제한과 차단 수단을 확인하고 직접 실행함. 이상 발열, 걸림, 비정상 진동이나 센서 오류가 발생하면 구동을 중단함.
+
+```bash
+python3 -B -m tools.ball_height_control
+```
+
+첫 입력 전 팬은 정지함. 2.2 초과 30 이하의 수를 입력하면 바닥을 3초간 확인한 뒤 기동함. 다음 입력까지 목표를 유지하며 변경 시 초당 3.2 cm씩 제어 기준을 이동함. 0 또는 2.2는 정지 후 대기, exit은 종료임. 보호 정지 시 프로그램이 종료됨. 로그는 `~/ball-height-control-logs/`에 저장함.
+
+## 검증 범위
+
+아랫면 기준 3차 시험에서 네 목표의 구간 평균 유지율은 82%였음. 공 중심으로 바꾼 뒤에는 별도로 7개 입력의 마지막 5초를 관찰함. 두 결과는 각각 탐색 1회이며 공 중심의 10초 연속 유지와 반복 재현성은 아직 판정하지 않음.
+
+Pi에서 사용한 시연 설정을 저장소의 `hw/limits.py`에 전용 상수로 분리함. 초기 개루프 실험의 공통 60% 상한은 그대로 둠. 저장소용으로 정리한 코드는 모의 시험만 수행함.
+
+```bash
+python3 -B -m unittest discover -s tests
+python3 -B tools/analyze_height_control.py logs/session-six
+```
+
+---
+
 # esd2026-starter — 임베디드시스템설계 기말 프로젝트 시작 템플릿
 
 AI 코딩 에이전트와 함께 Raspberry Pi 프로젝트를 진행할 때 쓰는 **규칙 파일 · 인수인계 · 기록 틀**입니다.
